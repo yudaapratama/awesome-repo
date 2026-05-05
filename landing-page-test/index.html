@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impeccable — Design that feels right</title>
+
+  <!-- Google Fonts: Cormorant Garamond + Instrument Sans + Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Instrument+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            body: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"Space Grotesk"', 'monospace'],
+          },
+          colors: {
+            cream: '#f5f3ef',
+            ink: '#1a1a1a',
+            paper: '#ffffff',
+            charcoal: '#3d3d3d',
+            ash: '#7a7a7a',
+            mist: '#e8e8e8',
+            accent: {
+              DEFAULT: '#d66d7a',
+              hover: '#bd5663',
+              dim: 'rgba(214, 109, 122, 0.15)',
+              light: '#f2d6da',
+            },
+          },
+          spacing: {
+            'xs': '8px',
+            'sm': '16px',
+            'md': '24px',
+            'lg': '32px',
+            'xl': '48px',
+            '2xl': '80px',
+            '3xl': '120px',
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-cream text-ink antialiased font-body">
+
+  <!-- ============================================================ -->
+  <!-- Navigation                                                    -->
+  <!-- ============================================================ -->
+  <nav id="navbar" class="border-b border-mist bg-white/90">
+    <div class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+      <a href="#" class="font-display text-2xl font-semibold tracking-tight text-ink">
+        Impeccable
+      </a>
+
+      <!-- Desktop Links -->
+      <div id="nav-links" class="hidden md:flex items-center gap-8 text-sm text-charcoal">
+        <a href="#features" class="hover:text-accent transition-colors duration-200">Features</a>
+        <a href="#about" class="hover:text-accent transition-colors duration-200">About</a>
+        <a href="#contact" class="hover:text-accent transition-colors duration-200">Contact</a>
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <button id="menu-toggle" class="md:hidden text-ink text-2xl focus:outline-none" aria-label="Toggle menu">
+        ☰
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-mist px-6 py-5 bg-white">
+      <div class="flex flex-col gap-4">
+        <a href="#features" class="text-charcoal hover:text-accent transition-colors duration-200 text-lg">Features</a>
+        <a href="#about" class="text-charcoal hover:text-accent transition-colors duration-200 text-lg">About</a>
+        <a href="#contact" class="text-charcoal hover:text-accent transition-colors duration-200 text-lg">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================ -->
+  <!-- Hero Section                                                  -->
+  <!-- ============================================================ -->
+  <section id="hero" class="relative overflow-hidden bg-cream">
+    <!-- Grain / paper texture overlay -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-6 py-2xl md:py-3xl">
+      <div class="grid md:grid-cols-2 gap-xl md:gap-lg items-center">
+
+        <!-- Left: Text Content -->
+        <div>
+          <span class="text-accent text-sm font-medium uppercase tracking-[0.15em] font-body">
+            Impeccable Design System
+          </span>
+          <h1 class="font-display text-5xl md:text-7xl leading-[1.08] mt-5 text-ink">
+            Design that<br>
+            <span class="italic">feels right.</span>
+          </h1>
+          <p class="text-ash text-lg md:text-xl mt-6 max-w-md leading-relaxed">
+            A warm, editorial design language built on thoughtful typography,
+            restrained color, and generous whitespace.
+          </p>
+          <div class="flex gap-4 mt-8">
+            <a href="#" class="bg-accent hover:bg-accent-hover text-white font-medium px-8 py-3.5 transition-colors duration-200 text-sm tracking-wide">
+              Get Started
+            </a>
+            <a href="#" class="border border-mist hover:border-ash text-charcoal font-medium px-8 py-3.5 transition-colors duration-200 text-sm tracking-wide">
+              Learn More
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Before / After Comparison -->
+        <div class="mt-xl md:mt-0">
+          <div class="bg-paper p-5 md:p-6 shadow-sm border border-mist">
+            <div class="grid grid-cols-2 gap-4">
+              <!-- Before -->
+              <div class="p-4 bg-gray-100">
+                <p class="text-xs text-ash uppercase tracking-[0.12em] mb-3 font-medium font-body">Generic</p>
+                <div class="h-20 bg-gray-200 mb-3"></div>
+                <p class="text-sm text-charcoal font-medium leading-snug">Amet minim mollit</p>
+                <p class="text-xs text-ash mt-1 leading-relaxed">Duis aute irure dolor in reprehenderit</p>
+              </div>
+              <!-- After -->
+              <div class="p-4 bg-cream border border-mist">
+                <p class="text-xs text-accent uppercase tracking-[0.12em] mb-3 font-medium font-body">Impeccable</p>
+                <div class="h-20 bg-accent-dim mb-3"></div>
+                <p class="text-sm text-ink font-semibold leading-snug font-display text-base">Amet minim mollit</p>
+                <p class="text-xs text-ash mt-1 leading-relaxed">Duis aute irure dolor in reprehenderit</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- Features Section                                              -->
+  <!-- ============================================================ -->
+  <section id="features" class="py-2xl md:py-3xl px-6 bg-paper border-t border-mist">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Header: Numbered style -->
+      <div class="flex items-baseline gap-4 mb-4">
+        <span class="text-accent font-display text-5xl md:text-6xl font-light leading-none">01</span>
+        <h2 class="font-display text-3xl md:text-4xl font-semibold text-ink">Features</h2>
+      </div>
+      <p class="text-ash text-lg max-w-xl ml-0 mb-xl md:mb-2xl">
+        Every detail crafted to feel intentional — from typography to spacing
+        to the quiet presence of color.
+      </p>
+
+      <!-- Feature Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-lg md:gap-xl">
+        <!-- Feature 1 -->
+        <div class="reveal group">
+          <div class="w-8 h-px bg-accent mb-5"></div>
+          <div class="text-3xl mb-4 opacity-70">✦</div>
+          <h3 class="font-display text-2xl font-semibold text-ink mb-3">Editorial Typography</h3>
+          <p class="text-ash text-sm leading-relaxed">
+            Cormorant Garamond for headlines that command attention, Instrument Sans
+            for body text that reads effortlessly. Every size, weight, and leading
+            deliberately chosen.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="reveal group">
+          <div class="w-8 h-px bg-accent mb-5"></div>
+          <div class="text-3xl mb-4 opacity-70">◈</div>
+          <h3 class="font-display text-2xl font-semibold text-ink mb-3">Restrained Palette</h3>
+          <p class="text-ash text-sm leading-relaxed">
+            A warm cream canvas, near-black ink, and a single muted rose accent.
+            No gradients, no noise — just clarity and contrast where it matters.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="reveal group">
+          <div class="w-8 h-px bg-accent mb-5"></div>
+          <div class="text-3xl mb-4 opacity-70">⊚</div>
+          <h3 class="font-display text-2xl font-semibold text-ink mb-3">Generous Space</h3>
+          <p class="text-ash text-sm leading-relaxed">
+            Breathing room in every layout. Content is given space to be read,
+            not rushed. Margins, padding, and rhythm follow a consistent
+            8&nbsp;px&nbsp;base.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- About Section (brief)                                         -->
+  <!-- ============================================================ -->
+  <section id="about" class="py-2xl md:py-3xl px-6 bg-cream border-t border-mist">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex items-baseline gap-4 mb-4">
+        <span class="text-accent font-display text-5xl md:text-6xl font-light leading-none">02</span>
+        <h2 class="font-display text-3xl md:text-4xl font-semibold text-ink">About</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-xl items-start">
+        <div>
+          <p class="text-ash text-lg leading-relaxed">
+            Impeccable is an editorial design system for the web. It prioritizes
+            readability, warmth, and visual restraint — drawing from print
+            traditions while embracing the fluid nature of digital&nbsp;layouts.
+          </p>
+          <div class="w-12 h-px bg-accent my-6"></div>
+          <p class="text-ash leading-relaxed">
+            Inspired by the craft of magazine design and the clarity of
+            Swiss typography, Impeccable provides a foundation that feels
+            both timeless and&nbsp;modern.
+          </p>
+        </div>
+        <div class="bg-paper p-6 md:p-8 border border-mist">
+          <h3 class="font-display text-xl font-semibold text-ink mb-4">Design Principles</h3>
+          <ul class="space-y-4">
+            <li class="flex gap-3">
+              <span class="text-accent mt-0.5">→</span>
+              <div>
+                <span class="text-ink font-medium text-sm">Typography First</span>
+                <p class="text-ash text-xs mt-0.5">Content is king. Every visual decision serves readability.</p>
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <span class="text-accent mt-0.5">→</span>
+              <div>
+                <span class="text-ink font-medium text-sm">Restraint as Luxury</span>
+                <p class="text-ash text-xs mt-0.5">Fewer elements, higher quality. Edit ruthlessly.</p>
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <span class="text-accent mt-0.5">→</span>
+              <div>
+                <span class="text-ink font-medium text-sm">Consistent Rhythm</span>
+                <p class="text-ash text-xs mt-0.5">A modular scale and spacing system creates harmony.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- Footer                                                       -->
+  <!-- ============================================================ -->
+  <footer id="contact" class="bg-paper border-t border-mist py-xl md:py-2xl px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-xl">
+        <!-- Brand -->
+        <div>
+          <a href="#" class="font-display text-xl font-semibold text-ink">Impeccable</a>
+          <p class="text-ash text-sm mt-3 leading-relaxed max-w-xs">
+            A design system for people who care about the details.
+          </p>
+        </div>
+
+        <!-- Links -->
+        <div>
+          <h3 class="text-ink font-semibold text-sm mb-4 uppercase tracking-wider">Links</h3>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-ash hover:text-accent transition-colors duration-200 text-sm">Features</a></li>
+            <li><a href="#" class="text-ash hover:text-accent transition-colors duration-200 text-sm">About</a></li>
+            <li><a href="#" class="text-ash hover:text-accent transition-colors duration-200 text-sm">Contact</a></li>
+            <li><a href="#" class="text-ash hover:text-accent transition-colors duration-200 text-sm">Colophon</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h3 class="text-ink font-semibold text-sm mb-4 uppercase tracking-wider">Contact</h3>
+          <ul class="space-y-3">
+            <li><a href="mailto:hello@impeccable.style" class="text-ash hover:text-accent transition-colors duration-200 text-sm">hello@impeccable.style</a></li>
+            <li class="text-ash text-sm">Brooklyn, NY</li>
+          </ul>
+          <p class="text-ash text-xs mt-6 leading-relaxed">
+            Follow for updates on typography, design systems, and editorial craft.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="border-t border-mist mt-xl pt-6 text-center text-ash text-xs">
+        &copy; 2026 Impeccable. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom JS -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>
