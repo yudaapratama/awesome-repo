@@ -1,0 +1,6 @@
+[submodule "rolio"]
+	path = rolio
+	url = https://github.com/yudaapratama/rolio.git
+[submodule "landing-page"]
+	path = landing-page
+	url = https://github.com/yudaapratama/landing-page.git
