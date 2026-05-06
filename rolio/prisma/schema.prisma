@@ -1,0 +1,125 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// Auth.js models
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @default("")
+  access_token      String? @default("")
+  expires_at        Int?
+  token_type        String? @default("")
+  scope             String? @default("")
+  id_token          String? @default("")
+  session_state     String? @default("")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+/// Admin user
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+  accounts      Account[]
+  sessions      Session[]
+}
+
+/// Content models
+model Project {
+  id               String   @id @default(cuid())
+  title            String
+  slug             String   @unique
+  description      String
+  longDescription  String   @default("")
+  imageUrl         String   @default("")
+  alt              String   @default("")
+  linkUrl          String   @default("")
+  demoUrl          String   @default("")
+  repoUrl          String   @default("")
+  techStack        String   @default("[]") // JSON array
+  gallery          String   @default("[]") // JSON array
+  published        Boolean  @default(false)
+  sortOrder        Int      @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Post {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  excerpt     String   @default("")
+  content     String   @default("")
+  coverImage  String   @default("")
+  tags        String   @default("[]") // JSON array
+  published   Boolean  @default(false)
+  publishedAt DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Page {
+  id        String   @id @default(cuid())
+  title     String
+  slug      String   @unique
+  content   String   @default("")
+  published Boolean  @default(false)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SiteConfig {
+  id            String @id @default("default")
+  name          String @default("Portfolio")
+  title         String @default("Designer & Developer")
+  tagline       String @default("")
+  bio           String @default("")
+  avatarUrl     String @default("")
+  accentColor   String @default("#b84a3b")
+  contactEmail  String @default("")
+  footerText    String @default("")
+  projectsIntro String @default("A curated selection of design and development work.")
+
+  // Social links stored as JSON array: [{platform, url}]
+  socialLinks String @default("[]")
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  url       String
+  filename  String
+  mimeType  String   @default("image/jpeg")
+  size      Int      @default(0)
+  createdAt DateTime @default(now())
+}
